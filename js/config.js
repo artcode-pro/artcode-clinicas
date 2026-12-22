@@ -11,5 +11,5 @@ window.ARTCODE = {
 
   // Para onde vão os leads. Preencha pelo menos um.
   whatsapp: '',            // com DDI e DDD, só números: '5585999999999'
-  planilha: ''             // URL do Apps Script terminada em /exec (ver crm/Codigo.gs)
+  planilha: 'https://script.google.com/macros/s/AKfycbwyNJJ9N9i2-3jQYDjU1WW2dOnChgWzZSfzKb4r-EbZ87SmCHFZ6iicc178Z_K7fKl-/exec'              // URL do Apps Script (ver crm/Codigo.gs)
 };
