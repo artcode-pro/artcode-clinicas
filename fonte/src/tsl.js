@@ -1,20 +1,15 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { $, $$, calmo, evento, ler, guardar, ico, consultorio, siteClinica, pintarClinica, telas, rolagem } from './ui.js';
+import { $, $$, calmo, evento, ler, guardar, ico, montarTelas, pintarClinica, telas, rolagem } from './ui.js';
 
 gsap.registerPlugin(ScrollTrigger);
 document.documentElement.classList.add('js');
 
-/* peças de exemplo */
-$$('[data-site]').forEach((e) => { e.innerHTML = siteClinica(); });
-$('#goo').innerHTML = `${consultorio}<div class="goo-inf"><b data-nome></b><small>Clínica odontológica</small>
-  <p>${ico('pino')}<span><span data-bairro></span>, São Paulo</span></p><p>${ico('hora')}<span>Seg. a sex., 9h às 19h</span></p><p>${ico('zap')}<span>WhatsApp da recepção</span></p></div>`;
-$('#bio').innerHTML = '<div class="bio-m" id="inicial"></div><b data-nome></b><small>Implante e prótese</small><span>Marcar pelo WhatsApp</span><span>Como é a primeira consulta</span><span>Como chegar</span>';
+montarTelas();
 
 /* o visitante digita, tudo na página passa a ter o nome dele */
 const mini = $('#mini');
-const inicial = (n) => (n || 'Aroeira').replace(/^(cl[ií]nica|consult[óo]rio|dra?\.?|odonto\w*)\s+(d[aeo]s?\s+)?/i, '').trim().charAt(0).toUpperCase() || 'A';
-function pintar(d) { pintarClinica(d); $('#inicial').textContent = inicial(d.clinica); }
+const pintar = (d) => pintarClinica(d);
 const salvo = ler();
 mini.clinica.value = salvo.clinica || ''; mini.bairro.value = salvo.bairro || '';
 if (salvo.cor) $$('[name=cor]', mini).forEach((r) => { r.checked = r.value === salvo.cor; });
@@ -28,16 +23,70 @@ mini.addEventListener('input', () => {
 mini.addEventListener('submit', (e) => { e.preventDefault(); evento('tsl_hero'); location.href = './previa.html'; });
 $$('[data-ev]').forEach((a) => a.addEventListener('click', () => evento(a.dataset.ev)));
 
-/* partes da página: o botão rola o site dentro do celular */
-const alvo = $('#tela-partes'), botoes = $$('[data-ir]');
-const marcar = (b) => botoes.forEach((x) => x.setAttribute('aria-pressed', x === b));
-function irPara(b) {
-  marcar(b);
-  const s = $(`[data-parte=${b.dataset.ir}]`, alvo);
-  const topo = s.offsetTop - $('.cs-topo', alvo).offsetHeight;
-  gsap.to(alvo, { scrollTop: topo, duration: calmo ? 0 : .9, ease: 'power3.inOut', overwrite: true });
+/* ---------- apresentação: palco à esquerda, etapas à direita ---------- */
+const pal = $('#pal'), slides = $$('.slide'), chips = $$('#chips button'), pausa = $('#pausa');
+const estreito = matchMedia('(max-width:860px)');
+let etapa = 0, disp = matchMedia('(max-width:1100px)').matches ? 'cel' : 'pc', vista = null, parada = calmo, passeio = null;
+const cena = () => $(`[data-v=${vista}]`, pal), tela = () => $('.vp', cena());
+
+function passear(atraso = 0) {
+  passeio?.kill(); passeio = null;
+  const t = tela();
+  if (!t || parada) return;
+  const fim = t.scrollHeight - t.clientHeight, falta = fim - t.scrollTop;
+  if (falta < 4) return;
+  // a página rola sozinha, no ritmo de quem lê, e volta ao começo
+  passeio = gsap.to(t, { scrollTop: fim, duration: falta / t.clientHeight * 4.5, ease: 'none', delay: atraso, onComplete: () => { passeio = gsap.to(t, { scrollTop: 0, duration: 1.6, delay: 1.5, ease: 'power3.inOut', onComplete: () => passear(1.5) }); } });
 }
-botoes.forEach((b) => b.addEventListener('click', () => irPara(b)));
+function abrir() {
+  const t = tela(); if (!t) return;
+  passeio?.kill(); t.scrollTop = 0;
+  const a = $('.cs-abre', t);
+  if (a && !calmo) { a.classList.remove('vai'); void a.offsetWidth; a.classList.add('vai'); }
+  passear(a ? 3.4 : 1.6);
+}
+function mostrar(v) {
+  if (v === vista) return;
+  vista = v;
+  $$('[data-v]', pal).forEach((e) => { e.hidden = e.dataset.v !== v; });
+  $$('#disp button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.d === v));
+  $('#disp').hidden = etapa > 1; $('#rever').hidden = etapa > 1; pausa.hidden = v === 'google';
+  if (!calmo) gsap.fromTo(cena(), { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: .9, ease: 'expo.out', clearProps: 'transform,opacity' });
+  requestAnimationFrame(abrir);
+}
+function rotuloPausa() { pausa.textContent = parada ? 'Rolar sozinho' : 'Pausar rolagem'; }
+function irEtapa(i, foco = true) {
+  etapa = i;
+  slides.forEach((s, k) => { s.hidden = k !== i; });
+  chips.forEach((c, k) => (k === i ? c.setAttribute('aria-current', 'step') : c.removeAttribute('aria-current')));
+  $('.deck-prog i').style.width = `${(i + 1) / slides.length * 100}%`;
+  $('#conta').textContent = `${i + 1} de ${slides.length}`;
+  $('#ant').disabled = i === 0; $('#prox').textContent = i === slides.length - 1 ? 'Pedir minha prévia' : 'Próximo';
+  if (!calmo && foco) gsap.from(slides[i].children, { y: 22, opacity: 0, duration: .6, stagger: .07, ease: 'expo.out', clearProps: 'all' });
+  $('#slides').scrollTop = 0;
+  mostrar(i === 2 ? 'bio' : i === 3 ? 'google' : disp);
+  if (foco) { const h = $('h1,h2', slides[i]); h.tabIndex = -1; h.focus({ preventScroll: true }); evento('tsl_etapa', { etapa: i + 1 }); if (estreito.matches) scrollTo({ top: 0, behavior: calmo ? 'auto' : 'smooth' }); }
+}
+chips.forEach((c, i) => { c.onclick = () => irEtapa(i); });
+$('#ant').onclick = () => irEtapa(etapa - 1);
+$('#prox').onclick = () => { if (etapa < slides.length - 1) return irEtapa(etapa + 1); evento('tsl_apresentacao'); location.href = './previa.html'; };
+$$('#disp button').forEach((b) => { b.onclick = () => { disp = b.dataset.d; mostrar(disp); }; });
+$('#rever').onclick = abrir;
+pausa.onclick = () => { parada = !parada; rotuloPausa(); if (parada) passeio?.kill(); else passear(); };
+// quem mexe na tela assume o controle
+$$('.vp', pal).forEach((t) => ['pointerdown', 'wheel', 'keydown'].forEach((ev) => t.addEventListener(ev, (e) => { if (e.type === 'keydown' && e.key === 'Tab') return; if (ev === 'wheel' && !calmo && !estreito.matches) return; parada = true; rotuloPausa(); passeio?.kill(); }, { passive: true })));
+new IntersectionObserver(([e]) => { if (e.isIntersecting) passeio?.resume(); else passeio?.pause(); }, { threshold: .1 }).observe(pal);
+rotuloPausa(); irEtapa(0, false);
+
+/* partes do site: o botão leva a tela até lá */
+const botoes = $$('[data-ir]');
+botoes.forEach((b) => b.addEventListener('click', () => {
+  botoes.forEach((x) => x.setAttribute('aria-pressed', x === b));
+  parada = true; rotuloPausa(); passeio?.kill();
+  const t = tela(), s = $(`[data-parte=${b.dataset.ir}]`, t);
+  const topo = t.scrollTop + s.getBoundingClientRect().top - t.getBoundingClientRect().top;
+  gsap.to(t, { scrollTop: topo, duration: calmo ? 0 : 1, ease: 'power3.inOut', overwrite: true });
+}));
 
 /* caminho do paciente */
 $('#cam-tela').innerHTML = [telas.busca, telas.tres, telas.compara, telas.preco].join('');
@@ -92,6 +141,7 @@ if (!calmo) {
   gsap.to('#riscos li span', { '--risco': '100%', duration: .8, stagger: .35, ease: 'power3.inOut', scrollTrigger: { trigger: '#riscos', start: 'top 62%' } });
 
   ScrollTrigger.create({ trigger: '.combo-demo', start: 'top 60%', once: true, onEnter: () => conversar(0) });
+  gsap.fromTo('.faixa img', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.faixa', scrub: true } });
   gsap.from('.garantia h2 em', { clipPath: 'inset(0 100% 0 0)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: '.garantia h2', start: 'top 60%' } });
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 }

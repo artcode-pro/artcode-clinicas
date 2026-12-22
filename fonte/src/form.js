@@ -1,7 +1,7 @@
-import { $, $$, cfg, evento, ler, guardar, esquecer, siteClinica, pintarClinica } from './ui.js';
+import { $, $$, cfg, evento, ler, guardar, esquecer, montarTelas, pintarClinica } from './ui.js';
 import { digitos, mascara, zapValido, arroba, instaValido } from './validar.js';
 
-$$('[data-site]').forEach((e) => { e.innerHTML = siteClinica(); });
+montarTelas();
 const form = $('#form'), passos = $$('.passo'), vai = $('#vai'), volta = $('#volta'), falha = $('#falha');
 const TEXTO = ['clinica', 'bairro', 'instagram', 'nome', 'whatsapp'];
 let n = 0;

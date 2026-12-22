@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import { $, $$, cfg, calmo, evento, ico, telas, siteClinica, pintarClinica } from './ui.js';
+import { $, $$, cfg, calmo, evento, ico, telas, montarTelas, pintarClinica } from './ui.js';
 import { falas, FIM } from './roteiro.js';
 
 const filme = $('#filme'), stage = $('#stage'), leg = $('#leg'), pp = $('#pp'), prog = $('#prog'), som = $('#som'), toque = $('#toque'), nota = $('#nota-filme');
@@ -64,17 +64,18 @@ function comVideo({ arquivo, legenda: vtt, capa }) {
 
 function animado() {
   nota.textContent = 'Versão animada, sem som.';
+  const fundo = (n) => `<img class="sc-foto" src="./fotos/${n}.webp" alt="">`;
   const cena = (cls, html) => `<div class="sc ${cls}">${html}</div>`;
   stage.innerHTML = [
-    cena('s-logo', '<div class="sc-txt sc-logo"><b>ART</b><b>CODE</b></div>'),
-    cena('s-bairros', '<div class="sc-txt sc-bairros"><small>Implante e prótese, em</small><span>Tatuapé</span><span>Santana</span><span>Vila Mariana</span><span>Moema</span></div>'),
+    cena('s-logo', fundo('fachada') + '<div class="sc-txt sc-logo"><b>ART</b><b>CODE</b></div>'),
+    cena('s-bairros', fundo('noite-m') + '<div class="sc-txt sc-bairros"><small>Implante e prótese, em</small><span>Tatuapé</span><span>Santana</span><span>Vila Mariana</span><span>Moema</span></div>'),
     cena('s-busca papel', telas.busca), cena('s-tres papel', telas.tres), cena('s-compara papel', telas.compara), cena('s-preco areia', telas.preco),
     cena('s-rota', `<svg class="rota" viewBox="0 0 300 368" preserveAspectRatio="none"><g fill="none" stroke-width="11" stroke-linecap="round"><path class="r1" stroke="#FF6A13" d="M66 -10V132"/><path class="r2" stroke="#FF6A13" d="M66 132V262"/><path class="r3" stroke="#FF6A13" d="M66 262V420"/></g><g fill="#0A0A0B" stroke="#FF6A13" stroke-width="7"><circle cx="66" cy="110" r="12"/><circle cx="66" cy="202" r="12"/><circle cx="66" cy="294" r="12"/></g></svg><div class="nos"><span style="top:30%">Página da clínica</span><span style="top:55%">Link na bio</span><span style="top:80%">Perfil no Google</span></div>`),
-    cena('s-site sc-site', siteClinica()),
+    cena('s-site sc-site', '<div class="vp" data-site data-base="390"></div>'),
     cena('s-paga sc-laranja', '<div class="sc-txt"><span>Gostou.</span><span>Está no ar.</span><em>Aí você paga.</em></div>'),
-    cena('s-fim', '<div class="sc-txt sc-logo"><b>ART</b><b>CODE</b></div>'),
+    cena('s-fim', fundo('conversa-m') + '<div class="sc-txt sc-logo"><b>ART</b><b>CODE</b></div>'),
   ].join('');
-  pintarClinica({});
+  montarTelas(stage); pintarClinica({}, stage);
   const q = (s) => $$(s, stage);
   const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out', duration: .9 }, onComplete: () => estado(false) });
   const T = { 's-logo': [0, 3], 's-bairros': [3, 9], 's-busca': [9, 14.5], 's-tres': [14.5, 18.5], 's-compara': [18.5, 25], 's-preco': [25, 33], 's-rota': [33, 45.5], 's-site': [45.5, 51], 's-paga': [51, 57], 's-fim': [57, FIM] };
@@ -105,8 +106,11 @@ function animado() {
     .set(q('.r2'), { autoAlpha: 1 }, 38.9)
     .fromTo(q('.r2'), { scaleY: 0 }, { scaleY: 1, svgOrigin: '66 132', duration: .7, ease: 'power3.inOut' }, 38.9);
   [39.7, 41.6, 43.2].forEach((t, i) => tl.to(q('.rota circle')[i], { autoAlpha: 1, duration: .3 }, t).fromTo(q('.nos span')[i], { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0 }, t));
-  tl.from(q('.s-site .cs'), { yPercent: 45 }, 45.5)
-    .to(q('.s-site .cs'), { y: () => -stage.clientHeight * .42, duration: 3, ease: 'power2.inOut' }, 47.5)
+  tl.from(q('.s-site .vp'), { yPercent: 30, autoAlpha: 0 }, 45.5)
+    .to(q('.s-site .cs'), { y: -1500, duration: 3.4, ease: 'power2.inOut' }, 47)
+    .fromTo(q('.s-logo .sc-foto'), { scale: 1.16 }, { scale: 1.02, duration: 3, ease: 'none' }, 0)
+    .fromTo(q('.s-bairros .sc-foto'), { scale: 1.16 }, { scale: 1.02, duration: 6, ease: 'none' }, 3)
+    .fromTo(q('.s-fim .sc-foto'), { scale: 1.16 }, { scale: 1.02, duration: 5, ease: 'none' }, 57)
     .from(q('.s-paga .sc-txt > *'), { yPercent: 50, autoAlpha: 0, stagger: 1.3 }, 51.1)
     .from(q('.s-fim b'), { yPercent: 60, clipPath: 'inset(0 0 100% 0)', stagger: .12 }, 57)
     .to({}, { duration: .01 }, FIM - .01);

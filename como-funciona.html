@@ -12,9 +12,9 @@
 <meta property="og:locale" content="pt_BR">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <script src="./config.js"></script>
-  <script type="module" crossorigin src="./assets/como-funciona-DdxSOYWL.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/ui-tbrBb8IZ.js">
-  <link rel="stylesheet" crossorigin href="./assets/style-FFaAtO4_.css">
+  <script type="module" crossorigin src="./assets/como-funciona-CaX8X0EO.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/ui-DWwTKjhw.js">
+  <link rel="stylesheet" crossorigin href="./assets/style-DLfmIA_W.css">
 </head>
 <body class="p-tsl">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -28,11 +28,24 @@
 </header>
 <main id="conteudo">
 
-<section class="palco abre">
-  <div class="lado">
-    <h1>Veja a prévia do site da sua clínica, <em>sem custo.</em></h1>
+<section class="apres" id="apres" aria-label="Apresentação">
+  <div class="pal" id="pal">
+    <div class="cena note" data-v="pc" hidden><div class="foto"><div class="furo"><div class="vp" data-site data-base="1280" tabindex="0" role="region" aria-label="Exemplo de site no computador"></div></div><img src="./fotos/note.webp" alt="" width="1800" height="1440"></div></div>
+    <div class="cena mao " data-v="cel" hidden><img class="cena-fundo" src="./fotos/mao.webp" alt=""><div class="foto"><div class="furo fone"><div class="tela vp" data-site tabindex="0" role="region" aria-label="Exemplo de site no celular"></div></div><img src="./fotos/mao.webp" alt="" width="1200" height="1600"></div></div>
+    <div class="cena mao " data-v="bio" hidden><img class="cena-fundo" src="./fotos/mao.webp" alt=""><div class="foto"><div class="furo fone"><div class="tela vp" data-site="bio" tabindex="0" role="region" aria-label="Exemplo de link na bio"></div></div><img src="./fotos/mao.webp" alt="" width="1200" height="1600"></div></div>
+    <div class="cena gcena" data-v="google" hidden><img class="gc-fundo" src="./fotos/fachada.webp" alt=""><div data-google></div></div>
+    <div class="pal-topo"><div class="disp" id="disp" role="group" aria-label="Ver o site em"><button type="button" data-d="pc">Computador</button><button type="button" data-d="cel">Celular</button></div>
+      <div class="pal-acao"><button type="button" id="rever">Rever abertura</button><button type="button" id="pausa">Pausar rolagem</button></div></div>
+    <p class="nota pal-nota" data-aviso></p>
+  </div>
+  <div class="deck">
+    <nav class="chips" id="chips" aria-label="Partes da apresentação"><button type="button">Sua prévia</button><button type="button">Site</button><button type="button">Link na bio</button><button type="button">Google</button></nav>
+    <div class="deck-prog"><i></i></div>
+    <div class="slides" id="slides">
+      <article class="slide"><h1>Veja a prévia do site da sua clínica, <em>sem custo.</em></h1>
+        <p>Digite o nome e veja o site, o link na bio e o perfil no Google com ele.</p>
     <form id="mini" class="mini-form" novalidate>
-      <label for="m-clinica">Nome da clínica<input id="m-clinica" name="clinica" type="text" maxlength="60" autocomplete="organization" placeholder="Digite e veja no celular"></label>
+      <label for="m-clinica">Nome da clínica<input id="m-clinica" name="clinica" type="text" maxlength="60" autocomplete="organization" placeholder="Digite e veja na tela"></label>
       <label for="m-bairro">Bairro<input id="m-bairro" name="bairro" type="text" maxlength="40" list="bairros" autocomplete="off" placeholder="Ex.: Santana"></label>
       <fieldset class="cores"><legend>Cor da clínica</legend>
         <label><input type="radio" name="cor" value="#17555A" checked><span style="background:#17555A"></span><b>Petróleo</b></label>
@@ -43,17 +56,32 @@
       <button class="bt" type="submit">Pedir minha prévia</button>
     </form>
     <datalist id="bairros"><option>Tatuapé<option>Santana<option>Vila Mariana<option>Moema</datalist>
-  </div>
-  <div class="campo">
-    <div class="fone"><div class="corpo"><div class="tela" data-site tabindex="0" role="region" aria-label="Exemplo de site da clínica"></div></div></div>
-    <p class="nota" data-aviso></p>
+      </article>
+      <article class="slide" hidden><h2>O site da clínica</h2>
+        <p>Responde o que o paciente procura quando compara. No seu, entram as suas fotos. Toque para ver cada parte.</p>
+      <div class="partes" role="group" aria-label="Partes da página">
+        <button type="button" data-ir="quem" aria-pressed="true"><b>Quem atende</b><span>Nome, foto, CRO e formação</span></button>
+        <button type="button" data-ir="trat" aria-pressed="false"><b>Tratamentos</b><span>O que você faz, em palavras de paciente</span></button>
+        <button type="button" data-ir="consulta" aria-pressed="false"><b>Primeira consulta</b><span>O que acontece, na ordem</span></button>
+        <button type="button" data-ir="marcar" aria-pressed="false"><b>Como marcar</b><span>Botão direto para o WhatsApp</span></button>
+      </div>
+      </article>
+      <article class="slide" hidden><h2>O link na bio</h2>
+        <p>Quem chega pelo Instagram encontra a mesma marca do site, com o caminho para marcar em primeiro lugar.</p>
+        <ul class="tiques"><li><b>Botão de marcar no topo</b><span>Abre a conversa com a recepção</span></li><li><b>A primeira consulta explicada</b><span>Antes de o paciente precisar perguntar</span></li><li><b>Fotos da sua clínica</b><span>Recepção, sala e entrada</span></li></ul></article>
+      <article class="slide" hidden><h2>O perfil no Google</h2>
+        <p>É o cartão que aparece quando alguém pesquisa a clínica ou procura dentista no bairro.</p>
+        <ul class="tiques"><li><b>Configurado e completo</b><span>Categoria, tratamentos, horário e contato</span></li><li><b>Fotos organizadas</b><span>As da sua clínica, na ordem certa</span></li><li><b>Botões de site e WhatsApp</b><span>Ligados às peças novas</span></li></ul>
+        <p class="obs">Quem decide a posição é o Google. O que eu garanto é o perfil completo.</p></article>
+    </div>
+    <div class="deck-pe"><button type="button" class="bt claro" id="ant">Anterior</button><span id="conta">1 de 4</span><button type="button" class="bt" id="prox">Próximo</button></div>
   </div>
 </section>
 
 <section class="caminho" id="caminho">
   <h2>O caminho que o paciente particular faz <em>antes de chegar até você</em></h2>
   <div class="cam-grid">
-    <div class="cam-fone"><div class="fone"><div class="corpo"><div class="tela" id="cam-tela"></div></div></div></div>
+    <div class="cam-fone"><div class="cena mao "><img class="cena-fundo" src="./fotos/mao.webp" alt=""><div class="foto"><div class="furo fone"><div class="tela" id="cam-tela"></div></div><img src="./fotos/mao.webp" alt="" width="1200" height="1600"></div></div></div>
     <div class="cam-passos">
       <svg class="trilho" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true">
         <path class="tr-fundo" d="M20 0V800"/><path class="tr-vivo" d="M20 0V800"/><path class="tr-solto" d="M20 860V1000"/></svg>
@@ -66,9 +94,12 @@
   </div>
 </section>
 
+<section class="faixa">
+  <img src="./fotos/conversa.webp" alt="Dentista conversando com um paciente na mesa do consultório" loading="lazy">
+  <h2>O dentista não é o problema. <em>O caminho é.</em></h2>
+</section>
 <section class="carta">
   <div class="carta-in">
-    <h2>O dentista não é o problema. <em>O caminho é.</em></h2>
     <div class="carta-txt" id="carta">
       <p>Você estudou anos para fazer implante e prótese. O paciente não tem como ver isso pela tela do celular.</p>
       <p>Ele só vê o que está escrito. Se a página não diz quem atende e o que acontece na primeira consulta, sobra o preço para comparar.</p>
@@ -77,29 +108,6 @@
     <p class="assina">Yago<span>fundador da Art Code</span></p>
   </div>
   <aside class="para-quem"><h3>Para quem é</h3><ul><li>Faz implante e prótese</li><li>É dono do próprio consultório</li><li>Atende paciente particular</li><li>Está em São Paulo, começando por Tatuapé, Santana, Vila Mariana e Moema</li></ul></aside>
-</section>
-
-<section class="entrega">
-  <h2>O que fica pronto</h2>
-  <div class="ent-pagina">
-    <div class="ent-txt">
-      <h3>A página da clínica</h3>
-      <p>Responde o que o paciente procura quando compara. Toque para ver cada parte.</p>
-      <div class="partes" role="group" aria-label="Partes da página">
-        <button type="button" data-ir="quem" aria-pressed="true"><b>Quem atende</b><span>Nome, foto, CRO e formação</span></button>
-        <button type="button" data-ir="trat" aria-pressed="false"><b>Tratamentos</b><span>O que você faz, em palavras de paciente</span></button>
-        <button type="button" data-ir="consulta" aria-pressed="false"><b>Primeira consulta</b><span>O que acontece, na ordem</span></button>
-        <button type="button" data-ir="marcar" aria-pressed="false"><b>Como marcar</b><span>Botão direto para o WhatsApp</span></button>
-      </div>
-    </div>
-    <div class="ent-fone"><div class="fone"><div class="corpo"><div class="tela" data-site id="tela-partes" tabindex="0" role="region" aria-label="Partes do site da clínica"></div></div></div><p class="nota" data-aviso></p></div>
-  </div>
-  <div class="ent-dupla">
-    <article class="ent-goo"><div><h3>O perfil no Google</h3><p>Configurado e completo, com fotos, horário e contato.</p></div>
-      <div class="goo" id="goo"></div></article>
-    <article class="ent-bio"><div><h3>O link na bio</h3><p>Organizado e com a marca da clínica.</p></div>
-      <div class="bio" id="bio"></div></article>
-  </div>
 </section>
 
 <section class="combo">
@@ -150,7 +158,8 @@
 </section>
 
 <section class="final">
-  <h2>Quer ver <span data-nome></span> <em>no ar?</em></h2>
+  <img src="./fotos/fachada.webp" alt="" loading="lazy">
+  <h2>Quer ver <span data-seu></span> <em>no ar?</em></h2>
   <p>Preencha o formulário. Eu monto a prévia e te chamo no WhatsApp.</p>
   <a class="bt" href="./previa.html" data-ev="tsl_final">Pedir minha prévia</a>
 </section>

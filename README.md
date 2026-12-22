@@ -9,3 +9,7 @@ Vídeo (`index.html`) > Como funciona (`como-funciona.html`) > Prévia (`previa.
 - **Desenvolver:** `npm run dev`. **Testes:** `npm test`.
 
 Eventos em `window.dataLayer`, prontos para o Google Tag Manager: `vsl_assistiu`, `vsl_som`, `vsl_como_funciona`, `vsl_pedir_previa`, `tsl_personalizou`, `tsl_hero`, `tsl_chat`, `tsl_garantia`, `tsl_final`, `form_etapa`, `lead_enviado`.
+
+## Fotos
+
+As fotos em `fonte/public/fotos/` foram geradas por IA para a clínica fictícia. Não mostram paciente, dentista nem clínica reais, e o site avisa que são ilustrativas. `mao.webp` e `note.webp` têm a tela recortada: o site e o vídeo rodam por trás delas.
