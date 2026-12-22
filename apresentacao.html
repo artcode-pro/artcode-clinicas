@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como funciona · Art Code</title>
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="tsl" data-restrita>
+<header class="topo">
+  <a class="marca" href="index.html"><i>&lt;/&gt;</i>art<b>code</b></a>
+  <ol class="passos"><li>Vídeo</li><li class="on">Solução</li><li>Diagnóstico</li></ol>
+</header>
+
+<main class="trilho" id="trilho">
+
+<section class="painel" data-nome="O caminho">
+  <div class="caixa abre">
+    <p class="selo">Para dentistas em São Paulo</p>
+    <h1>Do Google até a cadeira, <em>sem buraco no caminho.</em></h1>
+    <p class="lead">A Art Code monta as três peças que o paciente vê antes de marcar. E, se você quiser, quem responde por você.</p>
+    <label class="nomear">Veja com o nome da sua clínica
+      <input id="clinica" maxlength="32" placeholder="Digite aqui" autocomplete="organization">
+    </label>
+    <ol class="rota">
+      <li><button type="button" data-ir="1"><b>Google</b><span>ele pesquisa</span></button></li>
+      <li><button type="button" data-ir="2"><b>Link na bio</b><span>ele confere</span></button></li>
+      <li><button type="button" data-ir="3"><b>Landing page</b><span>ele decide</span></button></li>
+      <li><button type="button" data-ir="4"><b>SDR</b><span>ele é atendido</span></button></li>
+    </ol>
+  </div>
+</section>
+
+<section class="painel" data-nome="Google">
+  <div class="caixa dupla">
+    <div>
+      <p class="num">01 · Google</p>
+      <h2>Quem não aparece, <em>não é comparado.</em></h2>
+      <p class="lead">Ajustamos seu perfil no Google para a clínica ser entendida e encontrada nas buscas da sua região.</p>
+      <ul class="lista"><li>Categorias, serviços, horário e fotos</li><li>Botões ligados ao site e ao WhatsApp</li><li>Termos que o paciente realmente digita</li></ul>
+      <p class="nota">A posição quem decide é o Google. Ninguém sério garante o 1º lugar.</p>
+    </div>
+    <div class="demo">
+      <div class="chave" role="group" aria-label="Comparar perfil"><button type="button" data-g="antes" aria-pressed="false">Perfil largado</button><button type="button" data-g="depois" aria-pressed="true">Perfil cuidado</button></div>
+      <div class="google" id="google" data-modo="depois">
+        <div class="busca"><span class="digita">implante dentário perto de mim</span></div>
+        <article>
+          <div class="fotos so-depois"><i></i><i></i><i></i></div>
+          <h3 data-clinica>Sua Clínica</h3>
+          <p class="so-depois">Clínica odontológica · Aberto agora</p>
+          <p class="so-antes falta">Sem horário informado · Sem fotos</p>
+          <p class="so-depois">Implantes, próteses, avaliação inicial</p>
+          <div class="acoes"><span>Ligar</span><span class="so-depois">Site</span><span class="so-depois">WhatsApp</span><span>Rota</span></div>
+        </article>
+      </div>
+      <p class="rotulo-demo">Ilustração com clínica de exemplo</p>
+    </div>
+  </div>
+</section>
+
+<section class="painel" data-nome="Link na bio">
+  <div class="caixa dupla">
+    <div>
+      <p class="num">02 · Link na bio</p>
+      <h2>O Instagram desperta. <em>O link conduz.</em></h2>
+      <p class="lead">Uma página só, com a sua marca, que leva o seguidor direto ao que importa. Toque nos botões ao lado.</p>
+      <ul class="lista"><li>Marcar avaliação em primeiro lugar</li><li>Como chegar e conhecer a equipe</li><li>Nada de lista genérica de links</li></ul>
+    </div>
+    <div class="demo">
+      <div class="fone">
+        <div class="bio">
+          <div class="avatar" data-inicial>S</div>
+          <h3 data-clinica>Sua Clínica</h3>
+          <p>Implantes e próteses</p>
+          <button type="button" class="principal" data-resp="Abriria o WhatsApp da recepção com a mensagem já escrita.">Agendar avaliação</button>
+          <button type="button" data-resp="Mostraria quem atende, com formação e CRO.">Conheça quem atende</button>
+          <button type="button" data-resp="Explicaria a primeira consulta, passo a passo.">Primeira consulta</button>
+          <button type="button" data-resp="Abriria o mapa com a rota até a clínica.">Como chegar</button>
+          <output id="resp" aria-live="polite">Toque em um botão</output>
+        </div>
+      </div>
+      <p class="rotulo-demo">Demonstração interativa</p>
+    </div>
+  </div>
+</section>
+
+<section class="painel" data-nome="Landing page">
+  <div class="caixa dupla">
+    <div>
+      <p class="num">03 · Landing page</p>
+      <h2>Quem explica melhor <em>deixa de competir só no preço.</em></h2>
+      <p class="lead">Uma página feita para um tratamento e uma ação: chamar a sua clínica.</p>
+      <ul class="lista"><li>Quem atende e por que confiar</li><li>O que acontece na primeira consulta</li><li>Dúvidas respondidas antes do WhatsApp</li><li>Rápida no celular</li></ul>
+    </div>
+    <div class="demo">
+      <div class="chave" role="group" aria-label="Aparelho"><button type="button" data-ap="pc" aria-pressed="true">Computador</button><button type="button" data-ap="cel" aria-pressed="false">Celular</button></div>
+      <div class="navegador" id="navegador">
+        <div class="barra-nav"><i></i><i></i><i></i><span id="url">suaclinica.com.br</span></div>
+        <div class="site" tabindex="0" aria-label="Exemplo de landing page, role para ver">
+          <div class="s-hero"><small data-clinica>Sua Clínica</small><h3>Voltar a mastigar com segurança começa por uma boa avaliação.</h3><span>Agendar avaliação</span></div>
+          <div class="s-bloco"><h4>Quem vai cuidar de você</h4><div class="s-quem"><i></i><p>Nome do dentista, CRO e formação, com foto real da sua clínica.</p></div></div>
+          <div class="s-bloco claro"><h4>Sua primeira consulta</h4><ol><li>Conversa sobre o que incomoda</li><li>Exame clínico</li><li>Plano explicado com calma</li></ol></div>
+          <div class="s-bloco"><h4>Dúvidas comuns</h4><p>Dói? Quanto tempo leva? Quem pode fazer?</p><span>Falar com a recepção</span></div>
+        </div>
+      </div>
+      <p class="rotulo-demo">Role dentro da página de exemplo</p>
+    </div>
+  </div>
+</section>
+
+<section class="painel" data-nome="SDR">
+  <div class="caixa dupla">
+    <div>
+      <p class="num">04 · Adicional opcional</p>
+      <h2>Mensagem às 22h <em>não espera até amanhã.</em></h2>
+      <p class="lead">Um SDR automatizado no WhatsApp responde, coleta os dados e entrega o contato organizado para a sua equipe.</p>
+      <ul class="lista"><li>Resposta imediata, inclusive fora do horário</li><li>Dúvida clínica vai para a equipe, sem diagnóstico por robô</li></ul>
+      <p class="rot-perg">Seja o paciente:</p>
+      <div class="perguntas" id="perguntas">
+        <button type="button" data-q="Quanto custa um implante?" data-a="O valor depende da avaliação. Posso já reservar um horário para você? Qual período é melhor?" data-s="Quer avaliação">Quanto custa?</button>
+        <button type="button" data-q="Vocês atendem sábado?" data-a="Vou confirmar os horários com a recepção. Me diz seu nome para eu registrar?" data-s="Pergunta de horário">Atende sábado?</button>
+        <button type="button" data-q="Estou com o rosto inchado e dor forte" data-a="Vou chamar a equipe agora. Se houver febre ou falta de ar, procure um pronto-socorro imediatamente." data-s="Urgente · equipe">Estou com dor</button>
+      </div>
+    </div>
+    <div class="demo">
+      <div class="chat"><header><span data-inicial>S</span><b data-clinica>Sua Clínica</b></header><div class="msgs" id="msgs" role="log"><p class="ela">Olá! Como posso ajudar?</p></div></div>
+      <div class="ficha" id="ficha"><small>Na sua lista de contatos</small><b id="status">Aguardando mensagem</b></div>
+      <p class="rotulo-demo">Conversa simulada</p>
+    </div>
+  </div>
+</section>
+
+<section class="painel" data-nome="Como começa">
+  <div class="caixa">
+    <p class="num">05 · Como começa</p>
+    <h2>Quatro passos. <em>O primeiro é seu e leva 2 minutos.</em></h2>
+    <ol class="etapas">
+      <li><b>Diagnóstico</b><p>Você responde sobre a clínica e os pacientes que quer atrair.</p></li>
+      <li><b>Conversa</b><p>Analisamos o que você tem hoje e definimos o escopo e o valor.</p></li>
+      <li><b>Montagem</b><p>Criamos as peças e você revisa antes de publicar.</p></li>
+      <li><b>No ar</b><p>Tudo conectado: Google, bio, página e WhatsApp.</p></li>
+    </ol>
+    <div class="duvidas">
+      <details name="d"><summary>Quanto custa?</summary><p>Depende do que a clínica precisa. O valor é fechado na conversa, antes de qualquer trabalho.</p></details>
+      <details name="d"><summary>Garantem pacientes?</summary><p>Não. Entregamos presença e caminho de contato bem feitos; o resultado depende também de região, demanda e atendimento.</p></details>
+      <details name="d"><summary>Já tenho Instagram. Preciso disso?</summary><p>O Instagram fala com quem já achou você. O Google e a página alcançam quem está procurando tratamento e ainda não conhece você.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="painel final" data-nome="Diagnóstico">
+  <div class="caixa">
+    <h2>Vamos olhar o caminho da <em data-clinica>sua clínica</em>?</h2>
+    <p class="lead">Oito perguntas rápidas sobre o seu trabalho.</p>
+    <a class="botao grande brilho" href="formulario.html">Quero meu diagnóstico →</a>
+  </div>
+</section>
+
+</main>
+
+<nav class="navega" aria-label="Partes da apresentação">
+  <button type="button" id="ant" aria-label="Anterior">←</button>
+  <div class="progresso"><div class="pontos" id="pontos"></div><p><span id="nome-painel"></span><small id="dica-lado">role ou arraste para o lado →</small></p></div>
+  <button type="button" id="prox" aria-label="Próximo">→</button>
+</nav>
+<script src="js/config.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/tsl.js"></script>
+</body>
+</html>

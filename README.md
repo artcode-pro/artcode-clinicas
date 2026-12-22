@@ -1,15 +1,13 @@
-# Site da Art Code
+# Site Art Code (dentistas)
 
-Vídeo (`index.html`) > Como funciona (`como-funciona.html`) > Prévia (`previa.html`) > linha na planilha.
+`index.html` (VSL) → `apresentacao.html` (TSL lateral) → `formulario.html`
 
-- **Configurar:** `fonte/public/config.js` (planilha, vídeo, WhatsApp), depois `npm run build`. Para mudar só o que está no ar, edite `config.js` na raiz com os mesmos valores.
-- **Planilha:** `fonte/crm/LEIA-ME.md`
-- **Vídeo:** `fonte/guia/roteiro-vsl.md`
-- **Publicar:** dentro de `fonte`, `npm install && npm run build` gera o site na raiz, que o GitHub Pages publica (`main`, `/ (root)`).
-- **Desenvolver:** `npm run dev`. **Testes:** `npm test`.
+## Antes de rodar anúncio
+1. Salve a sua VSL como `video/vsl.mp4` (H.264 + AAC). Sem ela aparece o vídeo de demonstração.
+2. Em `js/config.js`, preencha `whatsapp` e/ou `planilha` (passos em `crm/Codigo.gs`). **Sem isso nenhum lead chega.**
+3. Publique a pasta inteira (GitHub Pages, Netlify, Vercel). Não precisa de build.
 
-Eventos em `window.dataLayer`, prontos para o Google Tag Manager: `vsl_assistiu`, `vsl_som`, `vsl_como_funciona`, `vsl_pedir_previa`, `tsl_personalizou`, `tsl_hero`, `tsl_chat`, `tsl_garantia`, `tsl_final`, `form_etapa`, `lead_enviado`.
-
-## Fotos
-
-As fotos em `fonte/public/fotos/` foram geradas por IA para a clínica fictícia. Não mostram paciente, dentista nem clínica reais, e o site avisa que são ilustrativas. `mao.webp` e `note.webp` têm a tela recortada: o site e o vídeo rodam por trás delas.
+## Testar
+- `travaAtiva: false` no `config.js` libera todas as páginas.
+- Para ver a trava de novo, abra em uma janela anônima.
+- A trava segura o visitante comum, não quem mexe no código do navegador.

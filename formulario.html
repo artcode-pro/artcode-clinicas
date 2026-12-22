@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnóstico da clínica · Art Code</title>
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="form" data-restrita>
+<header class="topo">
+  <a class="marca" href="index.html"><i>&lt;/&gt;</i>art<b>code</b></a>
+  <ol class="passos"><li>Vídeo</li><li>Solução</li><li class="on">Diagnóstico</li></ol>
+</header>
+<div class="linha-prog"><i id="prog"></i></div>
+<main class="form-main">
+  <form id="f" novalidate>
+    <p class="num" id="conta"></p>
+    <div id="pergunta"></div>
+    <p class="erro" id="erro" role="alert"></p>
+    <div class="form-nav">
+      <button type="button" class="botao fraco" id="voltar">← Voltar</button>
+      <button type="submit" class="botao" id="seguir">Continuar →</button>
+    </div>
+  </form>
+  <section id="fim" class="fim" hidden></section>
+</main>
+<script src="js/config.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/form.js"></script>
+</body>
+</html>
