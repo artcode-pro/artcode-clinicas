@@ -110,5 +110,5 @@
     if (i < P.length - 1) { i++; desenhar(); } else enviar();
   });
   $('voltar').onclick = () => { if (i) { i--; desenhar(); } };
-  desenhar();
+  $('comecar').onclick = () => { $('intro').hidden = true; $('f').hidden = false; desenhar(); scrollTo(0, 0); };
 })();
