@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Como funciona | Art Code</title>
+<meta name="description" content="Digite o nome da sua clínica e veja como ela apareceria em um site da Art Code. Entenda o caminho do paciente particular, o que é entregue e quando você paga.">
+<meta name="claude:search" content="Digite o nome da sua clínica e veja como ela apareceria em um site da Art Code. Entenda o caminho do paciente particular, o que é entregue e quando você paga.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0A0A0B">
+<meta property="og:title" content="Como funciona | Art Code">
+<meta property="og:description" content="Digite o nome da sua clínica e veja como ela apareceria em um site da Art Code. Entenda o caminho do paciente particular, o que é entregue e quando você paga.">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/style.css">
+<script src="./config.js"></script>
+</head>
+<body class="p-tsl">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <a class="logo" href="./index.html" aria-label="ART CODE, início"><span>ART</span> <span>CODE</span></a>
+  <nav aria-label="Etapas">
+    <a href="./index.html">Vídeo</a>
+    <a href="./como-funciona.html" aria-current="page">Como funciona</a>
+    <a href="./previa.html">Prévia</a>
+  </nav>
+</header>
+<main id="conteudo">
+
+<section class="palco abre">
+  <div class="lado">
+    <h1>Veja a prévia do site da sua clínica, <em>sem custo.</em></h1>
+    <form id="mini" class="mini-form" novalidate>
+      <label for="m-clinica">Nome da clínica<input id="m-clinica" name="clinica" type="text" maxlength="60" autocomplete="organization" placeholder="Digite e veja no celular"></label>
+      <label for="m-bairro">Bairro<input id="m-bairro" name="bairro" type="text" maxlength="40" list="bairros" autocomplete="off" placeholder="Ex.: Santana"></label>
+      <fieldset class="cores"><legend>Cor da clínica</legend>
+        <label><input type="radio" name="cor" value="#17555A" checked><span style="background:#17555A"></span><b>Petróleo</b></label>
+        <label><input type="radio" name="cor" value="#3A4A7A"><span style="background:#3A4A7A"></span><b>Azul</b></label>
+        <label><input type="radio" name="cor" value="#8A3F3B"><span style="background:#8A3F3B"></span><b>Tijolo</b></label>
+        <label><input type="radio" name="cor" value="#4A4540"><span style="background:#4A4540"></span><b>Grafite</b></label>
+      </fieldset>
+      <button class="bt" type="submit">Pedir minha prévia</button>
+    </form>
+    <datalist id="bairros"><option>Tatuapé<option>Santana<option>Vila Mariana<option>Moema</datalist>
+  </div>
+  <div class="campo">
+    <div class="fone"><div class="corpo"><div class="tela" data-site tabindex="0" role="region" aria-label="Exemplo de site da clínica"></div></div></div>
+    <p class="nota" data-aviso></p>
+  </div>
+</section>
+
+<section class="caminho" id="caminho">
+  <h2>O caminho que o paciente particular faz <em>antes de chegar até você</em></h2>
+  <div class="cam-grid">
+    <div class="cam-fone"><div class="fone"><div class="corpo"><div class="tela" id="cam-tela"></div></div></div></div>
+    <div class="cam-passos">
+      <svg class="trilho" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path class="tr-fundo" d="M20 0V800"/><path class="tr-vivo" d="M20 0V800"/><path class="tr-solto" d="M20 860V1000"/></svg>
+      <article><h3>Ele pesquisa.</h3><p>“Implante dentário” e o nome do bairro. Não digita o seu nome, porque ainda não conhece você.</p></article>
+      <article><h3>Abre três clínicas.</h3><p>A sua pode ser uma delas. As outras duas são de colegas do mesmo bairro.</p></article>
+      <article><h3>Compara.</h3><p>Quer saber quem atende, como é a primeira consulta e como marcar. Marca com a que explica isso.</p></article>
+      <article><h3>Pergunta o preço.</h3><p>Vai para o WhatsApp e recebe só um número, sem nada que explique o que está incluído.</p></article>
+      <article class="quebra"><h3>E some.</h3><p>O caminho quebrou aqui. Você nem fica sabendo o que ele queria perguntar.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="carta">
+  <div class="carta-in">
+    <h2>O dentista não é o problema. <em>O caminho é.</em></h2>
+    <div class="carta-txt" id="carta">
+      <p>Você estudou anos para fazer implante e prótese. O paciente não tem como ver isso pela tela do celular.</p>
+      <p>Ele só vê o que está escrito. Se a página não diz quem atende e o que acontece na primeira consulta, sobra o preço para comparar.</p>
+      <p>Eu monto a parte que falta: o trecho entre a pesquisa no Google e a conversa com a sua recepção.</p>
+    </div>
+    <p class="assina">Yago<span>fundador da Art Code</span></p>
+  </div>
+  <aside class="para-quem"><h3>Para quem é</h3><ul><li>Faz implante e prótese</li><li>É dono do próprio consultório</li><li>Atende paciente particular</li><li>Está em São Paulo, começando por Tatuapé, Santana, Vila Mariana e Moema</li></ul></aside>
+</section>
+
+<section class="entrega">
+  <h2>O que fica pronto</h2>
+  <div class="ent-pagina">
+    <div class="ent-txt">
+      <h3>A página da clínica</h3>
+      <p>Responde o que o paciente procura quando compara. Toque para ver cada parte.</p>
+      <div class="partes" role="group" aria-label="Partes da página">
+        <button type="button" data-ir="quem" aria-pressed="true"><b>Quem atende</b><span>Nome, foto, CRO e formação</span></button>
+        <button type="button" data-ir="trat" aria-pressed="false"><b>Tratamentos</b><span>O que você faz, em palavras de paciente</span></button>
+        <button type="button" data-ir="consulta" aria-pressed="false"><b>Primeira consulta</b><span>O que acontece, na ordem</span></button>
+        <button type="button" data-ir="marcar" aria-pressed="false"><b>Como marcar</b><span>Botão direto para o WhatsApp</span></button>
+      </div>
+    </div>
+    <div class="ent-fone"><div class="fone"><div class="corpo"><div class="tela" data-site id="tela-partes" tabindex="0" role="region" aria-label="Partes do site da clínica"></div></div></div><p class="nota" data-aviso></p></div>
+  </div>
+  <div class="ent-dupla">
+    <article class="ent-goo"><div><h3>O perfil no Google</h3><p>Configurado e completo, com fotos, horário e contato.</p></div>
+      <div class="goo" id="goo"></div></article>
+    <article class="ent-bio"><div><h3>O link na bio</h3><p>Organizado e com a marca da clínica.</p></div>
+      <div class="bio" id="bio"></div></article>
+  </div>
+</section>
+
+<section class="combo">
+  <div class="combo-txt">
+    <h2>Se quiser, um atendente que responde <em>na hora</em></h2>
+    <p>É opcional. Uma IA no WhatsApp responde inclusive fora do horário, e cada paciente entra em uma coluna do CRM. Caso clínico vai sempre para a sua equipe, e a IA não dá diagnóstico.</p>
+    <p class="combo-peca" id="combo-rot">Escolha uma mensagem de paciente:</p>
+    <div class="perguntas" role="group" aria-labelledby="combo-rot"></div>
+  </div>
+  <div class="combo-demo">
+    <div class="zap" id="zap" role="log" aria-label="Conversa simulada"></div>
+    <div class="crm" id="crm" aria-label="CRM simulado"></div>
+    <p class="nota">Conversa simulada, com clínica fictícia.</p>
+  </div>
+</section>
+
+<section class="garantia">
+  <h2>Você só paga depois que gostar da prévia <em>e o site estiver funcionando.</em></h2>
+  <a class="bt preto" href="./previa.html" data-ev="tsl_garantia">Pedir minha prévia</a>
+</section>
+
+<section class="ordem">
+  <h2>Do formulário ao site no ar</h2>
+  <ol>
+    <li><h3>Você preenche</h3><p>Nome, clínica, bairro e WhatsApp, mais duas perguntas rápidas.</p></li>
+    <li><h3>Eu monto a prévia</h3><p>Com o nome da sua clínica. Sem custo.</p></li>
+    <li><h3>Te chamo no WhatsApp</h3><p>Mostro a prévia, ouço o que você mudaria e combinamos o valor em uma reunião.</p></li>
+    <li><h3>O site entra no ar</h3><p>Funcionando e aprovado por você. Só então você paga.</p></li>
+  </ol>
+</section>
+
+<section class="nao">
+  <h2>O que eu não prometo</h2>
+  <ul id="riscos"><li><span>Primeiro lugar no Google</span></li><li><span>Número de pacientes</span></li><li><span>Agenda cheia</span></li></ul>
+  <p>Ninguém controla isso, e quem promete está chutando. O que eu entrego é o que dá para conferir: uma página que explica, um perfil completo e um jeito claro de marcar.</p>
+</section>
+
+<section class="duvidas">
+  <h2>Perguntas de quem tem consultório</h2>
+  <div>
+    <details><summary>Quanto custa?</summary><p>O valor depende do que a sua clínica precisa e é combinado na reunião, depois que você vê a prévia. A prévia não tem custo.</p></details>
+    <details><summary>E se eu não gostar da prévia?</summary><p>Você não paga nada.</p></details>
+    <details><summary>Já tenho Instagram. Preciso de site?</summary><p>O Instagram mostra o seu trabalho para quem já chegou até você. Quem pesquisa “implante dentário” com o nome do bairro quer respostas rápidas: quem atende, como é a consulta e como marcar. O link na bio junta os dois.</p></details>
+    <details><summary>A IA pode falar algo errado para o paciente?</summary><p>Ela não dá diagnóstico, e caso clínico vai sempre para a equipe da clínica. O atendente é opcional: dá para ficar só com a página, o link na bio e o perfil no Google.</p></details>
+    <details><summary>Vocês usam foto de antes e depois?</summary><p>Não. Nem resultado de tratamento, nem foto de paciente. A página explica quem atende e como funciona a consulta.</p></details>
+    <details><summary>Faço outra especialidade. Atendem?</summary><p>Começamos por implante e prótese, em São Paulo. Se o seu caso é outro, preencha mesmo assim e eu digo se já consigo atender.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <h2>Quer ver <span data-nome></span> <em>no ar?</em></h2>
+  <p>Preencha o formulário. Eu monto a prévia e te chamo no WhatsApp.</p>
+  <a class="bt" href="./previa.html" data-ev="tsl_final">Pedir minha prévia</a>
+</section>
+</main>
+<footer class="pe">
+  <a class="logo" href="./index.html" aria-label="ART CODE, início"><span>ART</span> <span>CODE</span></a>
+  <p>Presença online para clínicas odontológicas em São Paulo.</p>
+  <a href="./privacidade.html">Privacidade</a>
+</footer>
+<script type="module" src="/src/tsl.js"></script></body></html>
