@@ -3,7 +3,7 @@
   // id, pergunta, tipo, opções
   const P = [
     { id: 'area', t: 'Quais tratamentos você mais quer atrair?', tipo: 'varias', op: ['Implantes', 'Próteses', 'Ortodontia / alinhadores', 'Estética / facetas', 'Clínica geral', 'Outro'] },
-    { id: 'clinica', t: 'Qual é o nome da clínica e o bairro?', campos: [['clinica', 'Nome da clínica', 'text'], ['bairro', 'Bairro e cidade', 'text']] },
+    { id: 'clinica', t: 'Fale sobre a clínica', campos: [['clinica', 'Nome da clínica', 'text'], ['bairro', 'Bairro e cidade', 'text'], ['instagram', 'Instagram da clínica ou do dentista (se tiver)', 'text', true]] },
     { id: 'origem', t: 'Hoje, de onde vêm seus pacientes?', tipo: 'varias', op: ['Indicação', 'Instagram', 'Google', 'Anúncios', 'Convênios', 'Não sei dizer'] },
     { id: 'tem', t: 'O que a clínica já tem?', tipo: 'varias', op: ['Site ou landing page', 'Link na bio', 'Perfil no Google', 'Nada disso'] },
     { id: 'atende', t: 'Quem responde o WhatsApp hoje?', tipo: 'uma', op: ['Eu mesmo(a)', 'Recepção', 'Recepção, só em horário comercial', 'Já uso automação'] },
@@ -11,7 +11,7 @@
     { id: 'sdr', t: 'Quer avaliar também o SDR automatizado?', tipo: 'uma', op: ['Sim', 'Talvez, quero entender', 'Não, só as páginas e o Google'] },
     { id: 'contato', t: 'Para onde respondemos?', campos: [['nome', 'Seu nome', 'text'], ['whatsapp', 'WhatsApp com DDD', 'tel']] }
   ];
-  const rotulos = { area: 'Tratamentos', clinica: 'Clínica', bairro: 'Bairro', origem: 'Pacientes vêm de', tem: 'Já tem', atende: 'Quem responde', dor: 'Incômodo', sdr: 'SDR', nome: 'Nome', whatsapp: 'WhatsApp' };
+  const rotulos = { area: 'Tratamentos', clinica: 'Clínica', bairro: 'Bairro', instagram: 'Instagram', origem: 'Pacientes vêm de', tem: 'Já tem', atende: 'Quem responde', dor: 'Incômodo', sdr: 'SDR', nome: 'Nome', whatsapp: 'WhatsApp' };
   const r = { clinica: memoria.ler('clinica') || '' };
   let i = 0;
 
@@ -29,9 +29,10 @@
     $('erro').textContent = '';
     const caixa = el('fieldset', { className: 'entra' }, el('legend', {}, q.t));
     if (q.campos) {
-      q.campos.forEach(([nome, rot, tipo]) => {
+      q.campos.forEach(([nome, rot, tipo, opcional]) => {
         const inp = el('input', { type: tipo, name: nome, value: r[nome] || '', maxLength: 80,
           autocomplete: { nome: 'name', whatsapp: 'tel-national', clinica: 'organization' }[nome] || 'off' });
+        if (nome === 'instagram') Object.assign(inp, { placeholder: '@suaclinica', autocapitalize: 'none', spellcheck: false });
         inp.oninput = () => { r[nome] = inp.value; };
         caixa.append(el('label', { className: 'campo' }, rot, inp));
       });
@@ -57,7 +58,7 @@
   function falta() {
     const q = P[i];
     if (!q.campos) return (r[q.id] || []).length ? '' : 'Escolha uma opção para continuar.';
-    for (const [nome, rot] of q.campos) if (!(r[nome] || '').trim()) return `Preencha: ${rot}.`;
+    for (const [nome, rot, , opcional] of q.campos) if (!opcional && !(r[nome] || '').trim()) return `Preencha: ${rot}.`;
     if (q.id === 'contato') {
       const d = r.whatsapp.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
       if (!/^[1-9]{2}\d{8,9}$/.test(d)) return 'Confira o WhatsApp com DDD.';

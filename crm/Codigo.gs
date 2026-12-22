@@ -4,7 +4,7 @@
  * 2. Implantar > Nova implantação > App da Web. Executar como: Eu. Acesso: Qualquer pessoa.
  * 3. Cole a URL /exec em js/config.js (campo "planilha").
  */
-var CAMPOS = ['nome', 'whatsapp', 'clinica', 'bairro', 'area', 'origem', 'tem', 'atende', 'dor', 'sdr'];
+var CAMPOS = ['nome', 'whatsapp', 'clinica', 'bairro', 'area', 'origem', 'tem', 'atende', 'dor', 'sdr', 'instagram'];
 
 function doPost(e) {
   var trava = LockService.getScriptLock();
