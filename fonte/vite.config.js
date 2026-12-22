@@ -2,8 +2,8 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   base: './',
   build: {
-    outDir: 'docs', // o GitHub Pages publica esta pasta
-    emptyOutDir: true,
+    outDir: '..', // a raiz do repositório é o que o GitHub Pages publica
+    emptyOutDir: false,
     assetsInlineLimit: 0,
     modulePreload: { polyfill: false },
     rollupOptions: {
