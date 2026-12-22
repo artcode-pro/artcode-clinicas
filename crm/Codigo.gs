@@ -10,7 +10,7 @@ function doPost(e) {
   var trava = LockService.getScriptLock();
   try {
     var d = JSON.parse(e.postData.contents);
-    if (!d.nome || !d.whatsapp) return saida_(false);
+    if (!d.nome || !d.whatsapp || !d.instagram) return saida_(false);
     trava.waitLock(20000);
     var livro = SpreadsheetApp.getActiveSpreadsheet();
     var aba = livro.getSheetByName('Leads') || livro.insertSheet('Leads');
