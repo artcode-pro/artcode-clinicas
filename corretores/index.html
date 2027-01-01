@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para corretores de imóveis · Art Code</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="vsl">
+<header class="topo"><a class="marca" href="index.html">art<b>code</b><i>imóveis</i></a><ol class="passos"><li class=on>Vídeo</li><li>Solução</li><li>Diagnóstico</li></ol></header>
+<main class="vsl-main">
+  <div class="chamada">
+    <p class="selo">Para corretores de imóveis de todo o Brasil</p>
+    <h1>No portal, você é <em>mais um.</em> Na sua página, é o único.</h1>
+    <p class="lead">Assista ao vídeo e veja como ter o seu próprio endereço para receber clientes.</p>
+  </div>
+  <div class="palco">
+  <div class="player" id="player" tabindex="0" aria-label="Player de vídeo">
+    <video id="video" playsinline preload="metadata"></video>
+    <button class="capa-play" id="comecar" type="button">
+      <span class="pulso"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      <strong>Toque para assistir com som</strong>
+    </button>
+    <p class="aviso-demo" id="demo" hidden>Vídeo de demonstração</p>
+    <div class="toast" id="toast" role="status"></div>
+
+    <div class="controles">
+      <div class="barra" id="barra" role="slider" aria-label="Progresso" tabindex="0">
+        <span class="visto" id="visto"></span><span class="atual" id="atual"></span>
+      </div>
+      <div class="linha">
+        <button type="button" id="play" aria-label="Reproduzir ou pausar"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        <button type="button" id="voltar10" aria-label="Voltar 10 segundos" class="txt">↺10</button>
+        <button type="button" id="mudo" aria-label="Ativar ou tirar o som"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.500-4z"/></svg></button>
+        <input type="range" id="volume" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+        <span class="tempo" id="tempo">0:00 / 0:00</span>
+        <span class="mola"></span>
+        <button type="button" class="txt vel" data-vel="1.5">1,5x</button>
+        <button type="button" class="txt vel" data-vel="2">2x</button>
+        <button type="button" id="engrenagem" aria-label="Configurações" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M19.400 13a7.500 7.500 0 0 0 0-2l2.100-1.650-2-3.460-2.490 1a7.300 7.300 0 0 0-1.730-1l-.380-2.650h-4l-.380 2.650a7.300 7.300 0 0 0-1.730 1l-2.490-1-2 3.460L6.400 11a7.500 7.500 0 0 0 0 2l-2.100 1.650 2 3.460 2.490-1c.520.400 1.100.730 1.730 1l.380 2.650h4l.380-2.650a7.300 7.300 0 0 0 1.730-1l2.490 1 2-3.460zM12.900 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z"/></svg></button>
+        <button type="button" id="tela" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3H4zm11-5h5v5h-2V6h-3V4zM4 15h2v3h3v2H4v-5zm14 0h2v5h-5v-2h3v-3z"/></svg></button>
+      </div>
+      <div class="menu" id="menu" hidden>
+        <p>Velocidade</p>
+        <div id="menu-vel"></div>
+        <label id="menu-leg" hidden><input type="checkbox" id="leg"> Legendas</label>
+        <small>Atalhos: espaço pausa · F tela cheia · M som · &lt; &gt; velocidade</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="portao" id="portao">
+    <a class="botao grande travado" id="avancar" href="apresentacao.html" aria-disabled="true">
+      <span class="carga" id="carga"></span><span class="rotulo" id="rotulo">🔒 Assista para liberar</span>
+    </a>
+    <p id="dica">O botão abre nos últimos segundos do vídeo.</p>
+  </div>
+  </div>
+  <a class="priv" href="privacidade.html">Privacidade</a>
+</main>
+<script src="js/config.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/player.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como funciona · Art Code</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="tsl" data-restrita>
+<header class="topo"><a class="marca" href="index.html">art<b>code</b><i>imóveis</i></a><ol class="passos"><li>Vídeo</li><li class=on>Solução</li><li>Diagnóstico</li></ol></header>
+<main class="trilho" id="trilho">
+<section class="painel capa" data-nome="Seu endereço">
+  <div class="caixa">
+    <p class="selo">Para corretores de todo o Brasil</p>
+    <h1>Seu nome na placa. <em>Seu cliente, só seu.</em></h1>
+    <p class="lead">A Art Code monta o caminho entre quem procura um imóvel e o seu WhatsApp.</p>
+    <label class="nomear">Veja com o seu nome<input id="marca" maxlength="28" placeholder="Digite aqui" autocomplete="name"></label>
+    <ol class="rota">
+      <li><button type="button" data-ir="1"><b>Google</b><span>acham você</span></button></li>
+      <li><button type="button" data-ir="2"><b>Link na bio</b><span>escolhem o caminho</span></button></li>
+      <li><button type="button" data-ir="3"><b>Landing page</b><span>veem o imóvel</span></button></li>
+      <li><button type="button" data-ir="4"><b>SDR</b><span>são atendidos</span></button></li>
+    </ol>
+  </div>
+</section>
+<section class="painel" data-nome="Google">
+  <div class="caixa dupla">
+    <div>
+      <p class="num">01 · Google</p>
+      <h2>Antes de fechar, <em>pesquisam o seu nome.</em></h2>
+      <p class="lead">Ajustamos seu perfil no Google para quem procura você, ou um corretor na sua região, encontrar informação completa.</p>
+      <ul class="lista"><li>Área de atuação, serviços e fotos</li><li>CRECI e contato visíveis</li><li>Botões para a sua página e o WhatsApp</li></ul>
+      <p class="nota">A posição nas buscas quem decide é o Google. Ninguém garante o 1º lugar.</p>
+    </div>
+    <div class="demo">
+      <div class="chave" role="group" aria-label="Comparar perfil"><button type="button" data-g="antes" aria-pressed="false">Perfil largado</button><button type="button" data-g="depois" aria-pressed="true">Perfil cuidado</button></div>
+      <div class="google" id="google" data-modo="depois">
+        <div class="busca"><span class="digita">corretor de imóveis perto de mim</span></div>
+        <article>
+          <div class="fotos so-depois"><i></i><i></i><i></i></div>
+          <h3 data-marca>Seu Nome</h3>
+          <p class="so-depois">Corretor de imóveis · CRECI 00000</p>
+          <p class="so-antes falta">Sem área de atuação · Sem fotos</p>
+          <p class="so-depois">Venda e locação na sua região</p>
+          <div class="acoes"><span>Ligar</span><span class="so-depois">Site</span><span class="so-depois">WhatsApp</span></div>
+        </article>
+      </div>
+      <p class="rotulo-demo">Ilustração de exemplo</p>
+    </div>
+  </div>
+</section>
+<section class="painel" data-nome="Link na bio">
+  <div class="caixa dupla">
+    <div>
+      <p class="num">02 · Link na bio</p>
+      <h2>Um link só. <em>Quatro portas.</em></h2>
+      <p class="lead">Quem vem do Instagram escolhe o que quer em um toque, em uma página com o seu nome. Experimente.</p>
+      <ul class="lista"><li>Imóveis à venda e para alugar separados</li><li>Espaço para quem quer anunciar com você</li><li>Seu CRECI e sua região à vista</li></ul>
+    </div>
+    <div class="demo">
+      <div class="fone"><div class="bio">
+        <div class="avatar" data-inicial>S</div><h3 data-marca>Seu Nome</h3><p>Corretor de imóveis · CRECI 00000</p>
+        <button type="button" class="principal" data-resp="Abriria o WhatsApp com a mensagem já escrita.">Falar comigo</button>
+        <button type="button" data-resp="Mostraria os seus imóveis à venda.">Quero comprar</button>
+        <button type="button" data-resp="Mostraria as opções de locação.">Quero alugar</button>
+        <button type="button" data-resp="Pediria os dados do imóvel do proprietário.">Quero vender meu imóvel</button>
+        <output id="resp" aria-live="polite">Toque em um botão</output>
+      </div></div>
+      <p class="rotulo-demo">Demonstração interativa</p>
+    </div>
+  </div>
+</section>
+<section class="painel" data-nome="Landing page">
+  <div class="caixa dupla">
+    <div>
+      <p class="num">03 · Landing page</p>
+      <h2>O imóvel apresentado <em>sem vizinho concorrendo.</em></h2>
+      <p class="lead">Uma página para um empreendimento, um imóvel ou a sua carteira, com uma ação clara: chamar você.</p>
+      <ul class="lista"><li>Fotos, metragem, quartos e localização</li><li>Perguntas que filtram curioso antes da conversa</li><li>Rápida no celular</li><li>Endereço próprio para usar em anúncios</li></ul>
+    </div>
+    <div class="demo">
+      <div class="chave" role="group" aria-label="Aparelho"><button type="button" data-ap="pc" aria-pressed="true">Computador</button><button type="button" data-ap="cel" aria-pressed="false">Celular</button></div>
+      <div class="navegador" id="navegador">
+        <div class="barra-nav"><i></i><i></i><i></i><span id="url">seunome.com.br</span></div>
+        <div class="site" tabindex="0" aria-label="Exemplo de landing page, role para ver">
+          <div class="s-hero"><small data-marca>Seu Nome</small><h3>Apartamento de 3 quartos com varanda</h3><span>Agendar visita</span></div>
+          <div class="s-dados"><p><b>98 m²</b>área</p><p><b>3</b>quartos</p><p><b>2</b>vagas</p></div>
+          <div class="s-bloco"><h4>Por dentro</h4><div class="s-fotos"><i></i><i></i><i></i></div></div>
+          <div class="s-bloco claro"><h4>Antes da visita</h4><ol><li>Vai financiar ou pagar à vista?</li><li>Quando pretende se mudar?</li><li>Precisa vender outro imóvel?</li></ol></div>
+          <div class="s-bloco"><p data-marca>Seu Nome</p><p>CRECI 00000</p><span>Chamar no WhatsApp</span></div>
+        </div>
+      </div>
+      <p class="rotulo-demo">Imóvel fictício. Role dentro da página</p>
+    </div>
+  </div>
+</section>
+<section class="painel" data-nome="SDR">
+  <div class="caixa dupla">
+    <div>
+      <p class="num">04 · Adicional opcional</p>
+      <h2>Você está em visita. <em>O próximo cliente não espera.</em></h2>
+      <p class="lead">Um SDR automatizado no WhatsApp responde, faz as primeiras perguntas e entrega o contato organizado.</p>
+      <ul class="lista"><li>Responde fora do horário</li><li>Proposta e negociação vão direto para você</li></ul>
+      <p class="rot-perg">Seja o cliente:</p>
+      <div class="perguntas" id="perguntas">
+        <button type="button" data-q="Esse apartamento ainda está disponível?" data-a="Vou confirmar com o corretor. Enquanto isso: você pretende financiar ou pagar à vista?" data-s="Interessado · qualificar">Está disponível?</button>
+        <button type="button" data-q="Quero visitar sábado" data-a="Ótimo. Manhã ou tarde? Vou registrar para o corretor confirmar o horário." data-s="Quer visita">Quero visitar</button>
+        <button type="button" data-q="Quero fazer uma proposta" data-a="Vou chamar o corretor agora para tratar da proposta diretamente com você." data-s="Urgente · proposta">Tenho proposta</button>
+      </div>
+    </div>
+    <div class="demo">
+      <div class="chat"><header><span data-inicial>S</span><b data-marca>Seu Nome</b></header><div class="msgs" id="msgs" role="log"><p class="ela">Olá! Qual imóvel você procura?</p></div></div>
+      <div class="ficha" id="ficha"><small>Na sua lista de contatos</small><b id="status">Aguardando mensagem</b></div>
+      <p class="rotulo-demo">Conversa simulada</p>
+    </div>
+  </div>
+</section>
+<section class="painel" data-nome="Como começa">
+  <div class="caixa">
+    <p class="num">05 · Como começa</p>
+    <h2>Quatro passos. <em>Tudo a distância, em qualquer estado.</em></h2>
+    <ol class="etapas">
+      <li><b>Diagnóstico</b><p>Você conta onde atua e o que vende.</p></li>
+      <li><b>Conversa</b><p>Definimos o escopo e o valor antes de começar.</p></li>
+      <li><b>Montagem</b><p>Você envia fotos e dados e revisa antes de publicar.</p></li>
+      <li><b>No ar</b><p>Google, bio, página e WhatsApp conectados.</p></li>
+    </ol>
+    <div class="duvidas">
+      <details name="d"><summary>Já anuncio em portal. Preciso disso?</summary><p>Não precisa sair do portal. A página própria é o lugar para onde você manda anúncios, Instagram e indicações sem dividir atenção com outros corretores.</p></details>
+      <details name="d"><summary>Quanto custa?</summary><p>Depende do que você precisa. O valor é fechado na conversa, antes de qualquer trabalho.</p></details>
+      <details name="d"><summary>Garantem vendas?</summary><p>Não. Entregamos presença e caminho de contato bem feitos; vender depende também do imóvel, do preço, da região e do seu atendimento.</p></details>
+    </div>
+  </div>
+</section>
+<section class="painel final" data-nome="Diagnóstico">
+  <div class="caixa">
+    <h2>Vamos colocar a placa de <em data-marca>Seu Nome</em> na internet?</h2>
+    <p class="lead">Poucas perguntas. Só nome, WhatsApp e Instagram são obrigatórios.</p>
+    <a class="botao grande brilho" href="formulario.html">Quero meu diagnóstico →</a>
+  </div>
+</section>
+</main>
+<nav class="navega" aria-label="Partes da apresentação">
+  <button type="button" id="ant" aria-label="Anterior">←</button>
+  <div class="progresso"><div class="pontos" id="pontos"></div><p><span id="nome-painel"></span><small id="dica-lado">role ou arraste para o lado →</small></p></div>
+  <button type="button" id="prox" aria-label="Próximo">→</button>
+</nav>
+<script src="js/config.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/tsl.js"></script>
+</body>
+</html>
