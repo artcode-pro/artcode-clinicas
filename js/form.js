@@ -3,7 +3,7 @@
   // id, pergunta, tipo, opções
   const P = [
     { id: 'area', t: 'Quais tratamentos você mais quer atrair?', tipo: 'varias', op: ['Implantes', 'Próteses', 'Ortodontia / alinhadores', 'Estética / facetas', 'Clínica geral', 'Outro'] },
-    { id: 'clinica', t: 'Fale sobre a clínica', campos: [['clinica', 'Nome da clínica (opcional)', 'text'], ['bairro', 'Bairro e cidade (opcional)', 'text'], ['instagram', 'Instagram da clínica ou do dentista', 'text']] },
+    { id: 'clinica', t: 'Fale sobre a clínica', campos: [['clinica', 'Nome da clínica (opcional)', 'text'], ['uf', 'Estado', 'uf'], ['cidade', 'Cidade', 'text'], ['bairro', 'Bairro (opcional)', 'text'], ['instagram', 'Instagram da clínica ou do dentista', 'text']] },
     { id: 'origem', t: 'Hoje, de onde vêm seus pacientes?', tipo: 'varias', op: ['Indicação', 'Instagram', 'Google', 'Anúncios', 'Convênios', 'Não sei dizer'] },
     { id: 'tem', t: 'O que a clínica já tem?', tipo: 'varias', op: ['Site ou landing page', 'Link na bio', 'Perfil no Google', 'Nada disso'] },
     { id: 'atende', t: 'Quem responde o WhatsApp hoje?', tipo: 'uma', op: ['Eu mesmo(a)', 'Recepção', 'Recepção, só em horário comercial', 'Já uso automação'] },
@@ -11,6 +11,7 @@
     { id: 'sdr', t: 'Quer avaliar também o SDR automatizado?', tipo: 'uma', op: ['Sim', 'Talvez, quero entender', 'Não, só as páginas e o Google'] },
     { id: 'contato', t: 'Para onde respondemos?', campos: [['nome', 'Seu nome', 'text'], ['whatsapp', 'WhatsApp com DDD', 'tel']] }
   ];
+  const LOCAL = () => [r.bairro, `${r.cidade} - ${r.uf}`].filter(Boolean).join(', ');
   const OBRIGATORIOS = ['nome', 'whatsapp', 'instagram'];
   const rotulos = { area: 'Tratamentos', clinica: 'Clínica', bairro: 'Bairro', instagram: 'Instagram', origem: 'Pacientes vêm de', tem: 'Já tem', atende: 'Quem responde', dor: 'Incômodo', sdr: 'SDR', nome: 'Nome', whatsapp: 'WhatsApp' };
   const r = { clinica: memoria.ler('clinica') || '' };
@@ -20,6 +21,20 @@
     const n = Object.assign(document.createElement(tag), props);
     n.append(...filhos); return n;
   }
+
+  // ---------- conferência de cidade e WhatsApp ----------
+  const limpo = t => (t || '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const DDDS = '11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99'.split(' ');
+  const cidadeOficial = () => (CIDADES[r.uf] || []).find(c => limpo(c) === limpo(r.cidade));
+  // Confere o formato. Não prova que o número existe no WhatsApp.
+  function numero(v) {
+    const d = (v || '').replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
+    const resto = d.slice(2);
+    if (!DDDS.includes(d.slice(0, 2)) || !/^(9\d{8}|[2-5]\d{7})$/.test(resto)) return '';
+    if (/^9?(\d)\1{6,}$/.test(resto) || /^9?(12345678|87654321)$/.test(resto)) return '';
+    return d;
+  }
+  const formatado = d => `(${d.slice(0, 2)}) ${d.slice(2, -4)}-${d.slice(-4)}`;
 
   function desenhar() {
     const q = P[i];
@@ -31,11 +46,28 @@
     const caixa = el('fieldset', { className: 'entra' }, el('legend', {}, q.t));
     if (q.campos) {
       q.campos.forEach(([nome, rot, tipo]) => {
-        const inp = el('input', { type: tipo, name: nome, value: r[nome] || '', maxLength: 80,
+        const inp = tipo === 'uf' ? el('select', { name: nome }, el('option', { value: '' }, 'Escolha o estado'), ...Object.keys(CIDADES).map(u => el('option', { value: u }, u))) : el('input', { type: tipo, name: nome, value: r[nome] || '', maxLength: 80,
           autocomplete: { nome: 'name', whatsapp: 'tel-national', clinica: 'organization' }[nome] || 'off' });
         if (nome === 'instagram') Object.assign(inp, { placeholder: '@suaclinica', autocapitalize: 'none', spellcheck: false });
-        inp.oninput = () => { r[nome] = inp.value; };
-        caixa.append(el('label', { className: 'campo' }, rot, inp));
+        const selo = el('small', { className: 'selo-campo' });
+        const conferir = () => {
+          const v = (r[nome] || '').trim();
+          let ok = null, msg = '';
+          if (nome === 'whatsapp' && v) { const d = numero(v); ok = !!d; msg = d ? `✓ Formato válido: ${formatado(d)}` : 'Número incompleto ou inválido'; }
+          if (nome === 'cidade' && v) { const c = cidadeOficial(); ok = !!c; msg = c ? `✓ ${c} - ${r.uf}` : r.uf ? 'Escolha uma cidade da lista' : 'Escolha o estado primeiro'; }
+          selo.textContent = msg; selo.classList.toggle('ok', ok === true);
+        };
+        const lista = nome === 'cidade' ? el('datalist', { id: 'lista-cidades' }) : '';
+        const encher = () => lista && lista.replaceChildren(...(CIDADES[r.uf] || []).map(c => el('option', { value: c })));
+        if (tipo === 'uf') inp.value = r.uf || '';
+        if (lista) { inp.setAttribute('list', 'lista-cidades'); encher(); }
+        inp.oninput = () => {
+          r[nome] = inp.value;
+          if (tipo === 'uf') { r.cidade = ''; desenhar(); $('pergunta').querySelector('[name=cidade]').focus(); return; }
+          conferir();
+        };
+        caixa.append(el('label', { className: 'campo' }, rot, inp, selo), lista);
+        conferir();
       });
       if (q.id === 'contato') caixa.append(el('p', { className: 'nota' }, 'Seus dados são usados só para este contato. ', el('a', { href: 'privacidade.html', target: '_blank' }, 'Privacidade')));
     } else {
@@ -65,15 +97,18 @@
       const usuario = r.instagram.trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '').replace(/[/?].*$/, '').replace(/^@/, '');
       if (!/^[\w.]{2,30}$/.test(usuario)) return 'Confira o Instagram. Ex.: @suaclinica';
     }
-    if (q.id === 'contato') {
-      const d = r.whatsapp.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
-      if (!/^[1-9]{2}\d{8,9}$/.test(d)) return 'Confira o WhatsApp com DDD.';
+    if (q.campos.some(c => c[0] === 'cidade')) {
+      if (!r.uf) return 'Escolha o estado.';
+      const cidade = cidadeOficial();
+      if (!cidade) return 'Escolha uma cidade da lista do seu estado.';
+      r.cidade = cidade;
     }
+    if (q.id === 'contato' && !numero(r.whatsapp)) return 'Digite um WhatsApp real, com DDD.';
     return '';
   }
 
   const texto = () => 'Olá! Respondi o diagnóstico no site da Art Code.\n\n' +
-    Object.keys(rotulos).map(k => `${rotulos[k]}: ${[].concat(r[k] || '-').join(', ')}`).join('\n');
+    Object.keys(rotulos).map(k => `${rotulos[k]}: ${[].concat((k === 'bairro' ? LOCAL() : r[k]) || '-').join(', ')}`).join('\n');
 
   function final(titulo, msg, ...extra) {
     $('f').hidden = true;
@@ -89,12 +124,14 @@
       $('seguir').disabled = true; $('seguir').textContent = 'Enviando…';
       try {
         const dados = Object.fromEntries(Object.entries(r).map(([k, v]) => [k, [].concat(v).join(', ')]));
+        Object.assign(dados, { bairro: LOCAL(), whatsapp: numero(r.whatsapp) });
         const resp = await fetch(planilha, { method: 'POST', body: JSON.stringify(dados), signal: AbortSignal.timeout(15000) });
         salvo = (await resp.json()).ok === true;
       } catch { salvo = false; }
       $('seguir').disabled = false; $('seguir').textContent = 'Enviar →';
     }
-    if (salvo) return final('Recebemos, obrigado!', 'Vamos analisar e chamar você no WhatsApp.', ...(zap ? [zap] : []));
+    if (salvo && zap) return final('Falta confirmar seu número', 'Envie a mensagem abaixo pelo WhatsApp que você informou. É assim que sabemos que ele funciona.', zap);
+    if (salvo) return final('Recebemos, obrigado!', 'Vamos analisar e chamar você no WhatsApp.');
     if (zap) return final('Falta um toque', 'Suas respostas só chegam depois que você enviar a mensagem no WhatsApp.', zap);
     if (planilha) { $('erro').textContent = 'Não foi possível enviar. Tente de novo.'; return; }
     // Site ainda sem destino configurado: nunca fingir que o lead foi enviado.
