@@ -262,4 +262,4 @@ legend{font-size:clamp(1.6rem,4.2vw,2.4rem);margin-bottom:10px}
 @container (max-width:560px){.menu{width:260px;padding:8px;bottom:54px}#menu-vel{grid-template-columns:repeat(5,1fr)}#menu-vel button{padding:7px 0;font-size:.7rem}}
 .campo select{display:block;width:100%;margin-top:6px;border:2px solid var(--linha);padding:14px;font:inherit;font-size:1.05rem;background:#fff}
 .selo-campo{display:block;min-height:1.4em;margin-top:4px;font-size:.78rem;font-weight:700;color:#a50d16}
-.selo-campo.ok{color:#157347}
+.selo-campo.valido{color:#157347}

@@ -55,13 +55,14 @@
           let ok = null, msg = '';
           if (nome === 'whatsapp' && v) { const d = numero(v); ok = !!d; msg = d ? `✓ Formato válido: ${formatado(d)}` : 'Número incompleto ou inválido'; }
           if (nome === 'cidade' && v) { const c = cidadeOficial(); ok = !!c; msg = c ? `✓ ${c} - ${r.uf}` : r.uf ? 'Escolha uma cidade da lista' : 'Escolha o estado primeiro'; }
-          selo.textContent = msg; selo.classList.toggle('ok', ok === true);
+          selo.textContent = msg; selo.classList.toggle('valido', ok === true);
         };
         const lista = nome === 'cidade' ? el('datalist', { id: 'lista-cidades' }) : '';
         const encher = () => lista && lista.replaceChildren(...(CIDADES[r.uf] || []).map(c => el('option', { value: c })));
         if (tipo === 'uf') inp.value = r.uf || '';
         if (lista) { inp.setAttribute('list', 'lista-cidades'); encher(); }
         inp.oninput = () => {
+          $('erro').textContent = '';
           r[nome] = inp.value;
           if (tipo === 'uf') { r.cidade = ''; desenhar(); $('pergunta').querySelector('[name=cidade]').focus(); return; }
           conferir();
