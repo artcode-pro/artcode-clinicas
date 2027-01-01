@@ -8,6 +8,6 @@ window.ARTCODE = {
   travaAtiva: true,        // false = libera tudo (use só para testar)
 
   // Para onde vão os leads. Preencha pelo menos um.
-  whatsapp: '',            // com DDI e DDD, só números: '5585999999999'
+  whatsapp: '5585992739084',            // com DDI e DDD, só números: '5585999999999'
   planilha: ''             // URL /exec do Apps Script deste site (crm/Codigo.gs)
 };
